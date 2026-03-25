@@ -1,0 +1,275 @@
+.inner-box h1.game-title {
+    font-size: 52px;    /* up from 24px */
+    font-weight: 800;   /* extra-bold */
+    line-height: 1.2;   /* a bit tighter if you want */
+    margin-top: -2px;
+  }
+  
+  /* Make any Select‐Difficulty header bigger & bolder */
+  .inner-box h3.game-title {
+    font-size: 46px;    /* up from 24px */
+    font-weight: 700;   /* bold */
+    margin-bottom: 16px;/* give it a little breathing room */
+  }
+
+  .learning-grid h3.instructions-text {
+    font-size: 42px;
+    font-weight: 800;
+  }
+.memory-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; 
+}
+
+.game-title {
+    font-size: 24px;
+    margin-bottom: 5px;
+    text-align: center;
+    color: var(--primary-text-color); 
+}
+
+/* Learning Phase */
+.learning-phase {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Instruction Phase */
+.instruction-phase {
+    text-align: center;
+    margin-bottom: 20px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.instruction-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin: 20px 0;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+    text-align: left;
+}
+
+.instruction-item {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    color: #333;
+    font-weight: 500;
+}
+
+.instruction-item:last-child {
+    margin-bottom: 0;
+}
+
+/* Phase titles styling */
+.instructions-text {
+    color: #e74c3c; /* Red color for phase titles */
+    font-weight: bold;
+}
+
+/* Round display styling for Easy mode */
+.round-display {
+    color: #000000; /* Black color for round display */
+    font-size: 30px; /* Same font size as timer-text */
+    margin-bottom: 15px; /* Increased bottom margin for spacing */
+    text-align: center;
+}
+
+.learning-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    padding: 10px;
+}
+
+.learning-item {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 30px;
+    font-weight: bold;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+    color: black;
+}
+
+.start-button {
+    background-color: #ffba57;
+    font-size: 20px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    color: black; 
+    align-self: center;
+    min-width: 120px;
+}
+
+.start-button:hover {
+    background-color: #ff8f00;
+}
+
+/* Game Grid */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(200px, 1fr));
+    gap: 12px;
+    padding: 10px;
+    margin-top: -10px;
+  }
+
+.card {
+    background-color: white;
+    padding: 16px;           /* a bit more breathing room */
+    border-radius: 10px;
+    text-align: center;
+    font-size: 24px;         /* up from 20px */
+    font-weight: bold;
+    font-family: Fustat Semibold;
+    cursor: pointer;
+    width: 170px;             /* up from 150px */
+    height: 105px;            /* up from 90px */
+    line-height: 1.3;         /* to vertically center the text */
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+    transition: transform .1s;/* smooth pop */
+  }
+  
+
+.card.selected {
+    background-color: white;    /* keep the card body white */
+    border: 3px solid #ffba57;  /* bright gold border to show selection */
+    box-shadow: 0 0 8px #ffba57; /* subtle glow of the same hue */
+    transform: scale(1.03);      /* slight pop-out effect */
+}
+
+.card.guessed {
+    background-color: #f1c40f;
+    color: white;
+}
+
+.card.matched {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.card.incorrect {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.difficulty-selection {
+    text-align: center;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: nowrap;
+    max-width: 800px;
+    margin: 0 auto;
+    /* margin-bottom: 20px; */
+}
+
+.difficulty-button {
+    font-family: Fustat Semibold;
+    font-size: 42px;
+    font-weight: bold;
+    margin: 0;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    transition: 0.3s;
+    width: 205px;
+    height: 95px;
+}
+
+.difficulty-button.easy { 
+    background-color: #76c7c0 !important;
+    color: #000000 !important;
+}
+
+.difficulty-button.medium { 
+    background-color: #ffba57 !important;
+    color: #000000 !important;
+}
+
+.difficulty-button.hard { 
+    background-color: #e74c3c !important;
+    color: #000000 !important;
+}
+
+.difficulty-button.easy:hover { background-color: #5ba09b !important; }
+.difficulty-button.medium:hover { background-color: #e89e38 !important; }
+.difficulty-button.hard:hover { background-color: #c0392b !important; }
+
+.timer-text {
+    font-size: 30px;
+    margin-bottom: 2px;
+    text-align: center;
+    color: #000000; 
+    margin-top: -25px;
+    font-weight: bold; /* Bold for timer text */
+}
+
+.round-text {
+    font-size: 28px;
+    font-weight: bold;
+    text-align: left; 
+    margin: 10px;
+    margin-left: 94px; 
+    color: var(--primary-text-color);
+}
+
+.game-over {
+    font-size: 30px;
+    color: rgb(5, 5, 5);
+    margin: 10px;
+    text-align: center;
+}
+
+.game-over-score {
+    font-size: 30px;
+}
+
+.check-answers-button {
+    background-color: #3498db;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin: 10px;
+    font-family: Fustat Bold;
+    font-size: 30px;
+    color: white;
+}
+
+.check-answers-button:hover {
+    background-color: #2980b9;
+}
+
+.check-answers-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.results-container {
+    text-align: center;
+    margin-top: -20px;
+  }
+  .results-text {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--primary-text-color);
+  }
+  

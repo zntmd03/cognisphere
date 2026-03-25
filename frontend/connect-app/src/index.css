@@ -1,0 +1,84 @@
+@font-face {
+  font-family: "Hammersmith One";
+  src: url("./assets/HammersmithOne-Regular.ttf");
+  font-weight: 20;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Fustat Bold";
+  src: url("./assets/Fustat-Bold.ttf");
+  font-weight: 20;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Fustat Regular";
+  src: url("./assets/Fustat-Regular.ttf");
+  font-weight: 20;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Fustat Semibold";
+  src: url("./assets/Fustat-SemiBold.ttf");
+  font-weight: 20;
+  font-style: normal;
+}
+
+body {
+  background: var(--background-color);
+  font-family: Fustat Semibold;
+  margin: 0;
+  padding: 0;
+}
+
+/* Light Mode color variables (default theme) */
+:root,
+[data-theme="light"] {
+  --background-color: linear-gradient(135deg, #e9a049 0%, #edb26c 100%);
+  --shadow: 0px 0px 10px 2px rgba(0, 0, 0, 0.3);
+
+  --primary-text-color: #000000;
+  --secondary-text-color: #333333;
+  --title-text-color: #000000;
+
+  --primary-button-color: #666666;
+  --secondary-button-color: #999999;
+  --tertiary-button-color: #cccccc;
+
+  --primary-button-hover: #444444;
+  --secondary-button-hover: #777777;
+  --tertiary-button-hover: #aaaaaa;
+
+  --find-deez-color: #000000;
+  --timer-text-color: #000000;
+  --message-text-color: #333333;
+}
+
+/* Dark Mode color variables */
+[data-theme="dark"] {
+  --background-color: linear-gradient(135deg, #1c2c80 0%, #4b3aab 100%) !important;
+  --shadow: 0px 0px 10px 2px rgba(255, 255, 255, 0.2);
+
+  --primary-text-color: #000000;
+  --secondary-text-color: #333333;
+  --title-text-color: #000000;
+
+  --primary-button-color: #333333;
+  --secondary-button-color: #666666;
+  --tertiary-button-color: #999999;
+
+  --primary-button-hover: #444444;
+  --secondary-button-hover: #777777;
+  --tertiary-button-hover: #aaaaaa;
+
+  --find-deez-color: #000000;
+  --timer-text-color: #000000;
+  --message-text-color: #333333;
+}
+
+/* 강제로 다크모드 배경 적용 */
+[data-theme="dark"] body {
+  background: linear-gradient(135deg, #1c2c80 0%, #4b3aab 100%) !important;
+}

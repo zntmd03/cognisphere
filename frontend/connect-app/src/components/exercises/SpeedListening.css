@@ -1,0 +1,672 @@
+.exercise-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  height: 100vh;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  position: relative;
+}
+
+/* Navigation Bar - Exercise Selection과 동일한 스타일 */
+.nav-bar {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  min-width: 95vw;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  margin-bottom: 0px;
+}
+
+.navbar-separator {
+  width: 65%;
+}
+
+.title {
+  font-family: Hammersmith One;
+  font-size: 36px;
+  font-weight: bold;
+  color: var(--title-text-color);
+}
+
+.logout-button {
+  width: 150px;
+  height: 50px;
+  font-size: 25px;
+  font-weight: bold;
+  font-family: Fustat Bold; 
+  color: var(--title-text-color);
+  background-color: var(--secondary-button-color);
+  border-radius: 10px;
+  border: none;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.logout-button:hover {
+  background-color: var(--secondary-button-hover);
+}
+
+/* Inner Box - 다른 게임들과 동일한 스타일 */
+.inner-box {
+  width: 90%; 
+  height: 75%; 
+  padding: 20px; 
+  background: rgba(255, 255, 255, 0.7); 
+  box-shadow: 0px 0px 10px 2px rgba(255, 255, 255, 0.5); 
+  border-radius: 10px; 
+  text-align: center; 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  justify-content: flex-start;
+  align-self: center;
+  position: relative;
+  margin-top: 20px;
+}
+
+/* Dark Mode Toggle positioning - nav-bar 안에 있으므로 제거 */
+/* .exercise-container > div:first-child {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+} */
+
+/* Instructions Container */
+.instructions-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 80%;
+  height: 100%;
+  padding: 20px;
+}
+
+.instructions-title {
+  color: var(--title-text-color);
+  font-size: 48px;
+  font-family: 'Fustat Bold', sans-serif;
+  text-decoration: underline;
+  margin: 10px;
+}
+
+.instructions-text {
+  color: var(--text-color);
+  font-size: 36px;
+  font-family: 'Fustat Semibold', sans-serif;
+  margin: 15px;
+}
+
+.instructions-subtext {
+  color: black !important;
+  font-size: 28px;
+  font-family: 'Fustat Semibold', sans-serif;
+  margin: 15px;
+  text-align: left;
+}
+
+/* Difficulty Selection */
+.difficulty-selection {
+  margin: 20px 0;
+  text-align: center;
+}
+
+.difficulty-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin: 15px 0;
+}
+
+.difficulty-button {
+  background-color: var(--secondary-button-color);
+  color: var(--text-color);
+  font-family: 'Fustat Semibold', sans-serif;
+  font-size: 24px;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.difficulty-button:hover {
+  background-color: var(--secondary-button-hover);
+  transform: translateY(-2px);
+}
+
+.difficulty-button.selected {
+  background-color: var(--primary-button-color);
+  color: var(--title-text-color);
+  box-shadow: 0px 0px 15px rgba(255, 255, 255, 0.3);
+}
+
+.difficulty-button.selected {
+  background-color: var(--primary-button-color);
+  color: var(--title-text-color);
+  box-shadow: 0px 0px 15px rgba(255, 255, 255, 0.3);
+}
+
+/* Easy 버튼: 청록색 (ColorMatch/ShapeMatch와 동일) */
+.difficulty-button.easy {
+  background-color: #76c7c0 !important;
+  color: #000000 !important;
+}
+
+.difficulty-button.easy:hover {
+  background-color: #5ba09b !important;
+}
+
+.difficulty-button.easy.selected {
+  background-color: #76c7c0 !important;
+  box-shadow: 0px 0px 15px rgba(118, 199, 192, 0.5);
+  color: #000000 !important;
+}
+
+/* Medium 버튼: 주황색 (ColorMatch/ShapeMatch와 동일) */
+.difficulty-button.medium {
+  background-color: #ffba57 !important;
+  color: #000000 !important;
+}
+
+.difficulty-button.medium:hover {
+  background-color: #e89e38 !important;
+}
+
+.difficulty-button.medium.selected {
+  background-color: #ffba57 !important;
+  box-shadow: 0px 0px 15px rgba(255, 186, 87, 0.5);
+  color: #000000 !important;
+}
+
+/* Hard 버튼: 빨간색 (ColorMatch/ShapeMatch와 동일) */
+.difficulty-button.hard {
+  background-color: #e74c3c !important;
+  color: #000000 !important;
+}
+
+.difficulty-button.hard:hover {
+  background-color: #c0392b !important;
+}
+
+.difficulty-button.hard.selected {
+  background-color: #e74c3c !important;
+  box-shadow: 0px 0px 15px rgba(231, 76, 60, 0.5);
+  color: #000000 !important;
+}
+
+/* Game Instructions */
+.game-instructions {
+  margin: 20px 0;
+  text-align: left;
+  width: 100%;
+  max-width: 600px;
+}
+
+.instructions-list {
+  list-style: none;
+  padding: 0;
+}
+
+.instructions-list li {
+  color: var(--text-color);
+  font-size: 24px;
+  font-family: 'Fustat Semibold', sans-serif;
+  margin: 10px 0;
+  padding: 10px;
+  background-color: var(--card-background);
+  border-radius: 8px;
+  border-left: 4px solid var(--secondary-button-color);
+}
+
+/* Game Rules */
+.game-rules {
+  margin: 20px 0;
+  text-align: left;
+  width: 100%;
+  max-width: 600px;
+}
+
+.rules-list {
+  list-style: none;
+  padding: 0;
+}
+
+.rules-list li {
+  color: var(--text-color);
+  font-size: 24px;
+  font-family: 'Fustat Semibold', sans-serif;
+  margin: 10px 0;
+  padding: 10px;
+  background-color: var(--card-background);
+  border-radius: 8px;
+  border-left: 4px solid var(--primary-button-color);
+}
+
+/* Start Button */
+.start-exercise-button {
+  background-color: var(--primary-button-color);
+  color: var(--title-text-color);
+  font-family: 'Fustat Semibold', sans-serif;
+  font-size: 30px;
+  border-radius: 10px;
+  border: none;
+  width: 200px;
+  padding: 15px;
+  box-shadow: 0px 0px 8px rgba(255, 255, 255, 0.5);
+  margin: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.start-exercise-button:hover {
+  background-color: var(--primary-button-hover);
+  transform: translateY(-2px);
+  box-shadow: 0px 0px 15px rgba(255, 255, 255, 0.7);
+}
+
+/* Countdown */
+.countdown {
+  margin: 30px 0;
+  text-align: center;
+}
+
+.countdown p {
+  color: var(--primary-button-color);
+  font-size: 24px;
+  font-family: 'Fustat Semibold', sans-serif;
+  animation: pulse 1s infinite;
+}
+
+/* Skip Button */
+.skip-button {
+  background-color: white;
+  color: #333;
+  font-family: 'Fustat Semibold', sans-serif;
+  font-size: 24px;
+  border-radius: 10px;
+  border: 2px solid #ddd;
+  width: 200px;
+  padding: 15px;
+  margin: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0px 0px 8px rgba(0, 0, 0, 0.1);
+}
+
+.skip-button:hover {
+  background-color: #f8f8f8;
+  transform: translateY(-2px);
+  box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+  border-color: #ccc;
+}
+
+/* Listening Container */
+.listening-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 80%;
+}
+
+.game-title {
+  color: var(--title-text-color);
+  font-size: 48px;
+  font-family: 'Fustat Bold', sans-serif;
+  margin: 20px;
+}
+
+/* Progress Bar */
+.progress-container {
+  width: 100%;
+  max-width: 600px;
+  margin: 30px 0;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 20px;
+  background-color: var(--card-background);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid var(--border-color);
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-button-color), var(--secondary-button-color));
+  transition: width 0.5s ease;
+}
+
+.progress-text {
+  color: var(--text-color);
+  font-size: 24px;
+  font-family: 'Fustat Semibold', sans-serif;
+  margin: 10px 0;
+}
+
+/* Current Sound Display */
+.current-sound-display {
+  margin: 40px 0;
+  text-align: center;
+}
+
+.sound-emoji {
+  font-size: 120px;
+  margin: 20px;
+  animation: pulse 2s infinite;
+}
+
+.sound-name {
+  color: var(--text-color);
+  font-size: 32px;
+  font-family: 'Fustat Semibold', sans-serif;
+  margin: 15px;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.listening-instruction {
+  margin: 30px 0;
+}
+
+.listening-instruction p {
+  color: var(--text-color);
+  font-size: 28px;
+  font-family: 'Fustat Semibold', sans-serif;
+}
+
+/* Selecting Container */
+.selecting-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 80%;
+  height: 100%;
+  padding: 20px;
+}
+
+/* Timer */
+.timer-container {
+  margin: 20px 0;
+}
+
+.timer-text {
+  color: var(--text-color);
+  font-size: 32px;
+  font-family: 'Fustat Semibold', sans-serif;
+  background-color: var(--card-background);
+  padding: 15px 30px;
+  border-radius: 10px;
+  border: 2px solid var(--border-color);
+}
+
+/* Selected Sounds */
+.selected-sounds {
+  margin: 30px 0;
+  text-align: center;
+}
+
+.selected-sounds h3 {
+  color: var(--text-color);
+  font-size: 28px;
+  font-family: 'Fustat Semibold', sans-serif;
+  margin: 15px;
+}
+
+.selected-list {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.selected-sound {
+  display: flex;
+  align-items: center;
+  background-color: var(--card-background);
+  padding: 15px;
+  border-radius: 10px;
+  border: 2px solid var(--primary-button-color);
+  position: relative;
+}
+
+.selected-emoji {
+  font-size: 48px;
+  margin-right: 10px;
+}
+
+.remove-button {
+  background-color: var(--error-color);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.remove-button:hover {
+  background-color: #d32f2f;
+  transform: scale(1.1);
+}
+
+/* Sound Options */
+.sound-options {
+  margin: 30px 0;
+  text-align: center;
+}
+
+.sound-options h3 {
+  color: var(--text-color);
+  font-size: 28px;
+  font-family: 'Fustat Semibold', sans-serif;
+  margin: 15px;
+}
+
+.sound-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 15px;
+  max-width: 600px;
+  margin: 20px auto;
+}
+
+.sound-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--card-background);
+  border: 2px solid var(--border-color);
+  border-radius: 15px;
+  padding: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-height: 100px;
+  justify-content: center;
+}
+
+.sound-option:hover:not(:disabled) {
+  border-color: var(--primary-button-color);
+  transform: translateY(-3px);
+  box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.sound-option.selected {
+  border-color: var(--primary-button-color);
+  background-color: var(--primary-button-color);
+  color: var(--title-text-color);
+  transform: scale(1.05);
+}
+
+.sound-option:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.sound-emoji-large {
+  font-size: 36px;
+  margin-bottom: 8px;
+}
+
+.sound-name-small {
+  font-size: 14px;
+  font-family: 'Fustat Semibold', sans-serif;
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* Submit Button */
+.submit-button {
+  background-color: var(--primary-button-color);
+  color: var(--title-text-color);
+  font-family: 'Fustat Semibold', sans-serif;
+  font-size: 28px;
+  border-radius: 10px;
+  border: none;
+  width: 200px;
+  padding: 15px;
+  margin: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.submit-button:hover:not(:disabled) {
+  background-color: var(--primary-button-hover);
+  transform: translateY(-2px);
+}
+
+.submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Result Container */
+.result-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  text-align: center;
+}
+
+.score-display {
+  margin: 30px 0;
+}
+
+.score-display h2 {
+  color: var(--title-text-color);
+  font-size: 48px;
+  font-family: 'Fustat Bold', sans-serif;
+  margin: 20px;
+}
+
+.score-display p {
+  color: var(--text-color);
+  font-size: 28px;
+  font-family: 'Fustat Semibold', sans-serif;
+  margin: 15px;
+}
+
+.game-stats {
+  margin: 30px 0;
+  background-color: var(--card-background);
+  padding: 30px;
+  border-radius: 15px;
+  border: 2px solid var(--border-color);
+}
+
+.game-stats p {
+  color: var(--text-color);
+  font-size: 24px;
+  font-family: 'Fustat Semibold', sans-serif;
+  margin: 10px;
+}
+
+.result-buttons {
+  display: flex;
+  justify-content: center;
+  margin: 30px 0;
+}
+
+.finish-button {
+  background-color: var(--secondary-button-color);
+  color: var(--title-text-color);
+  font-family: 'Fustat Semibold', sans-serif;
+  font-size: 24px;
+  border-radius: 10px;
+  border: none;
+  width: 150px;
+  padding: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.finish-button:hover {
+  background-color: var(--secondary-button-hover);
+  transform: translateY(-2px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .instructions-title {
+    font-size: 36px;
+  }
+  
+  .instructions-text {
+    font-size: 28px;
+  }
+  
+  .game-title {
+    font-size: 36px;
+  }
+  
+  .sound-grid {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 10px;
+  }
+  
+  .difficulty-buttons {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .result-buttons {
+    flex-direction: column;
+    gap: 20px;
+  }
+  
+  .sound-emoji {
+    font-size: 80px;
+  }
+  
+  .sound-emoji-large {
+    font-size: 36px;
+  }
+  
+  .skip-button {
+    width: 180px;
+    font-size: 20px;
+    padding: 12px;
+  }
+}
+
+/* Using global CSS variables */

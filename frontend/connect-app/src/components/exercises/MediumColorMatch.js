@@ -1,0 +1,335 @@
+import React, { useState, useEffect, useRef, useCallback, useMemo } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import DarkModeToggle from "../DarkModeToggle";
+import "./ColorMatch.css";
+import { logExerciseAttempt } from "../../api/database";
+import { logGameCompletionWithRL } from "../../api/rlService";
+import DifficultyOrderingService from "../../api/difficultyOrderingService";
+import { useAuth } from "../../context/AuthContext";
+import { getRLUserId } from "../../utils/rlUserIdResolver";
+
+const initialColors = ["red", "blue", "green", "yellow"];
+const extraColors = ["purple"];
+const totalTime = 45;
+
+function MediumColorMatch() {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { t } = useTranslation();
+  const { user } = useAuth();
+  // RL 파라미터 추출
+  const rlParams = location.state?.rlParams || JSON.parse(sessionStorage.getItem('rlParams') || 'null');
+  
+  // Get RL User ID - 일관된 RL용 사용자 ID 사용
+  const rlUserId = useMemo(() => {
+    return getRLUserId(user, rlParams);
+  }, [user, rlParams]);
+  const isRLMode = !!rlParams;
+
+  const [ready, setReady] = useState(false);
+  const [countdown, setCountdown] = useState(null);
+
+  const [guessCount, setGuessCount] = useState(0);
+  const [correctCount, setCorrectCount] = useState(0);
+  const [sumReactionTime, setSumReactionTime] = useState(0);
+
+  const [leftWord, setLeftWord] = useState("");
+  const [leftColor, setLeftColor] = useState("");
+  const [rightWord, setRightWord] = useState("");
+  const [timeLeft, setTimeLeft] = useState(totalTime);
+  const [message, setMessage] = useState("");
+  const [gameOver, setGameOver] = useState(false);
+
+  const respondedRef = useRef(false);
+  const guessStartTimeRef = useRef(null);
+
+  const setupNewStimuli = useCallback(() => {
+    setMessage("");
+
+    let colorPool = [...initialColors];
+    // Medium: Add extra colors after 3 guesses (between easy's never and hard's 5)
+    if (guessCount >= 3) {
+      colorPool = [...initialColors, ...extraColors];
+    }
+
+    const randomLeftWord = colorPool[Math.floor(Math.random() * colorPool.length)];
+    const randomLeftColor = colorPool[Math.floor(Math.random() * colorPool.length)];
+
+    setLeftWord(randomLeftWord);
+    setLeftColor(randomLeftColor);
+
+    // Medium: 45% match probability (between easy's 50% and hard's 40%)
+    const isMatchTrial = Math.random() < 0.45;
+
+    let newRightWord;
+    if (isMatchTrial) {
+      newRightWord = randomLeftColor;
+    } else {
+      const nonMatchPool = colorPool.filter((color) => color !== randomLeftColor);
+      newRightWord = nonMatchPool[Math.floor(Math.random() * nonMatchPool.length)];
+    }
+
+    setRightWord(newRightWord);
+    guessStartTimeRef.current = Date.now();
+  }, [guessCount]);
+
+  useEffect(() => {
+    if (countdown === null) return;
+
+    if (countdown > 0) {
+      const timer = setTimeout(() => setCountdown((prev) => prev - 1), 1000);
+      return () => clearTimeout(timer);
+    } else {
+      setCountdown(null);
+      setReady(true);
+      respondedRef.current = false;
+      setLeftWord("");
+      setLeftColor("");
+      setRightWord("");
+    }
+  }, [countdown]);
+
+  useEffect(() => {
+    if (!ready) return;
+
+    const timerId = setInterval(() => {
+      setTimeLeft((prev) => {
+        if (prev <= 1) {
+          setGameOver(true);
+          clearInterval(timerId);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+
+    return () => clearInterval(timerId);
+  }, [ready]);
+
+  // 게임이 시작되면 첫 번째 문제를 생성
+  useEffect(() => {
+    if (ready && !gameOver && leftWord === "" && !respondedRef.current) {
+      setupNewStimuli();
+    }
+  }, [ready, gameOver, leftWord, setupNewStimuli]);
+
+  const handleUserResponse = useCallback((isUserSayingMatch) => {
+    if (gameOver || respondedRef.current) return;
+    respondedRef.current = true;
+
+    const reactionTime = Date.now() - guessStartTimeRef.current;
+    const isMatch = leftColor === rightWord;
+
+    let isCorrect = false;
+    if (isUserSayingMatch && isMatch) {
+      isCorrect = true;
+    } else if (!isUserSayingMatch && !isMatch) {
+      isCorrect = true;
+    }
+
+    if (isCorrect) {
+      // 정답: 카운트만 증가 (최종 점수는 정확도 × 100)
+      setMessage(t("exercise.correct"));
+      setCorrectCount((prev) => prev + 1);
+      setSumReactionTime((prev) => prev + reactionTime);
+    } else {
+      // 오답
+      setMessage(t("exercise.wrong"));
+    }
+
+    setGuessCount((prev) => prev + 1);
+
+    setTimeout(() => {
+      if (!gameOver && timeLeft > 0) {
+        respondedRef.current = false;
+        setupNewStimuli();
+      }
+    }, 500);
+  }, [gameOver, leftColor, rightWord, timeLeft, setupNewStimuli, t]);
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (!ready || gameOver) return;
+
+      const key = event.key.toLowerCase();
+      if (key === "m") {
+        handleUserResponse(true);
+      } else if (key === "n") {
+        handleUserResponse(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [ready, gameOver, handleUserResponse]);
+
+  const handleRestart = () => {
+    setGuessCount(0);
+    setCorrectCount(0);
+    setSumReactionTime(0);
+    setTimeLeft(totalTime);
+    setGameOver(false);
+    setCountdown(null);
+    setReady(false);
+    respondedRef.current = false;
+    setLeftWord("");
+    setLeftColor("");
+    setRightWord("");
+  };
+
+  const accuracy = guessCount > 0 ? (correctCount / guessCount) * 100 : 0;
+  const finalScore = guessCount > 0 ? (correctCount * 100 / guessCount) : 0; // 점수 = 맞춘문제수 × 100 / 총문제수
+  const avgReactionTime = correctCount > 0 ? (sumReactionTime / correctCount) / 1000 : 0;
+
+  // send results to database 
+  useEffect(() => {
+    const sendExerciseResults = async () => {
+      try {
+        // 일반 데이터베이스 로깅
+        await logExerciseAttempt({
+          exercise: "MediumColorMatch",
+          timestamp: new Date().toISOString(),
+          accuracy,
+          avg_reaction_time: avgReactionTime
+        });
+
+        // RL 모드인 경우 RL 시스템에도 결과 전송
+        if (isRLMode && rlParams) {
+          const gameResult = {
+            exercise: "MediumColorMatch",
+            timestamp: new Date().toISOString(),
+            accuracy,
+            avg_reaction_time: avgReactionTime,
+            score: finalScore,
+            correct_count: correctCount,
+            guess_count: guessCount
+          };
+
+          const result = await logGameCompletionWithRL(
+            'color-match',
+            gameResult,
+            rlParams.userId,
+            rlParams.sessionId,
+            rlParams.eventId
+          );
+
+          if (result.success) {
+            console.log('RL Color Match completion logged:', result.data);
+          } else {
+            console.error('RL Color Match completion logging failed:', result.error);
+          }
+        }
+
+        // Update performance for difficulty ordering RL system
+        try {
+          const gameResult = {
+            totalQuestions: guessCount,
+            correctAnswers: correctCount,
+            averageReactionTime: avgReactionTime * 1000, // Convert to milliseconds
+            completed: true,
+            skipped: false,
+            terminatedEarly: false
+          };
+          
+          await DifficultyOrderingService.updatePerformanceFromGameResult(
+            rlUserId, 
+            'color_shape_match', 
+            'medium', 
+            gameResult
+          );
+          console.log('Difficulty ordering performance updated for color-match medium');
+        } catch (error) {
+          console.error('Error updating difficulty performance:', error);
+        }
+      } catch (err) {
+        console.error("Error sending MediumColorMatch results:", err);
+      }
+    };
+
+    if (gameOver && correctCount > 0) {
+      sendExerciseResults();
+    }
+  }, [gameOver, accuracy, avgReactionTime, correctCount, isRLMode, rlParams, finalScore, guessCount, rlUserId]); 
+
+  return (
+    <div className="memory-container">
+      <nav className="nav-bar">
+        <a href="/primaryhomepage"><div className="title">CogniSphere</div></a>
+        <div className="navbar-separator"></div>
+        <DarkModeToggle />
+        <button
+          className="logout-button"
+          onClick={() => navigate("/optionsformatching")}
+        >
+          ← {t("exercise.common.back")}
+        </button>
+      </nav>
+
+      {countdown !== null ? (
+        <div className="countdown-screen">
+          <h1>{countdown}</h1>
+        </div>
+      ) : !ready ? (
+        <div className="inner-box">
+          <h2 className="instructions-title">{t("exercise.instructions")}</h2>
+          <p className="instructions-subtext">
+            {t("exercise.colorMatch.detailedInstruction")}
+          </p>
+          <button className="start-button" onClick={() => setCountdown(3)}>
+{t("exercise.ready")}
+          </button>
+        </div>
+      ) : (
+        <div className="advanced-color-match">
+          {!gameOver ? (
+            <div>
+              <h2 className="timer-text">{t("exercise.timeLeft")} {timeLeft}s</h2>
+              <h3>{t("exercise.score")} {finalScore.toFixed(2)}</h3>
+
+              <div className="stimuli">
+                <div className="left-stimulus" style={{ color: leftColor }}>
+                  {leftWord}
+                </div>
+                <div className="right-stimulus">{rightWord}</div>
+              </div>
+
+              <div className="response-buttons">
+                <button
+                  className="no-match-button"
+                  onClick={() => handleUserResponse(false)}
+                >
+{t("exercise.colorMatch.noMatch")}
+                </button>
+                <button
+                  className="match-button"
+                  onClick={() => handleUserResponse(true)}
+                >
+{t("exercise.colorMatch.match")}
+                </button>
+              </div>
+
+              <p className="message">{message}</p>
+            </div>
+          ) : (
+          <div className="inner-boxy-box">
+            <div className="game-over">
+              <h2 className="game-over-title">{t("exercise.gameOver")}</h2>
+                <h4>{t("exercise.common.finalScore")}: {finalScore.toFixed(2)}</h4>
+                <h4>{t("exercise.colorMatch.guessCount", { count: guessCount })}</h4>
+                <h4>{t("exercise.colorMatch.correctAnswers", { correct: correctCount, total: guessCount })}</h4>
+                <h4>{t("exercise.colorMatch.accuracy", { accuracy: accuracy.toFixed(1) })}</h4>
+                <h4>{t("exercise.colorMatch.avgReactionTime", { time: avgReactionTime.toFixed(2) })}</h4>
+                <button className="restart-button" onClick={handleRestart}>
+                  {t("exercise.playAgain")}
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default MediumColorMatch;

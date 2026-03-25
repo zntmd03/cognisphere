@@ -1,0 +1,381 @@
+/* RL Recommendation Component Styles */
+.rl-recommendation {
+  background: white;
+  border-radius: 16px;
+  padding: 32px;
+  margin: 20px 0;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: #333;
+  text-align: center;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 300px;
+  max-height: 500px;
+  width: 100%;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.3) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 접힌 상태일 때 카드 크기 조정 */
+.rl-recommendation.collapsed {
+  min-height: 40px !important;
+  max-height: 40px !important;
+  padding: 8px 16px;
+}
+
+/* 웹킷 브라우저용 커스텀 스크롤바 */
+.rl-recommendation::-webkit-scrollbar {
+  width: 8px;
+}
+
+.rl-recommendation::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+}
+
+.rl-recommendation::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+.rl-recommendation::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.rl-recommendation::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, rgba(255, 255, 255, 0.1) 0%, transparent 50%, rgba(255, 255, 255, 0.1) 100%);
+  pointer-events: none;
+}
+
+.rl-recommendation > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Loading State */
+.rl-recommendation.loading {
+  background: white !important;
+  color: #333 !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  min-height: 40px !important;
+  max-height: 40px !important;
+  padding: 8px 16px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rl-recommendation.loading p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.rl-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(0, 0, 0, 0.1);
+  border-top: 2px solid #007bff;
+  border-radius: 50%;
+  animation: rl-spin 1s linear infinite;
+  margin-right: 8px;
+}
+
+@keyframes rl-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Error State */
+.rl-recommendation.error {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+}
+
+.rl-error-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+/* Warning State */
+.rl-recommendation.warning {
+  background: linear-gradient(135deg, #feca57 0%, #ff9ff3 100%);
+  color: #2c2c2c;
+}
+
+.rl-warning-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+/* No Recommendation State */
+.rl-recommendation.no-recommendation {
+  background: white !important;
+  color: #333 !important;
+  min-height: 40px;
+  max-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  text-align: center;
+}
+
+.rl-recommendation.no-recommendation p {
+  margin: 0 0 8px 0;
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.rl-info-icon {
+  font-size: 20px;
+  margin-bottom: 4px;
+}
+
+
+.rl-manual-button {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 4px;
+}
+
+.rl-manual-button:hover {
+  background: #0056b3;
+  transform: translateY(-1px);
+}
+
+.rl-manual-button:active {
+  transform: translateY(0);
+}
+
+
+/* Active Recommendation State */
+.rl-recommendation.active {
+  background: white !important;
+  color: #333 !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Header */
+.rl-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  gap: 12px;
+}
+
+/* 접힌 상태일 때 헤더 조정 */
+.rl-recommendation.collapsed .rl-header {
+  margin-bottom: 0;
+  gap: 8px;
+}
+
+.rl-ai-icon {
+  font-size: 24px;
+  animation: rl-pulse 2s infinite;
+}
+
+/* 접힌 상태일 때 AI 아이콘 조정 */
+.rl-recommendation.collapsed .rl-ai-icon {
+  font-size: 16px;
+}
+
+@keyframes rl-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.rl-header h3 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+
+
+/* 접기/펼치기 버튼 */
+.rl-collapse-button {
+  background: rgba(0, 0, 0, 0.1) !important;
+  border: 2px solid rgba(0, 0, 0, 0.2) !important;
+  color: #333 !important;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  margin-left: auto;
+}
+
+/* 접힌 상태일 때 접기 버튼 조정 */
+.rl-recommendation.collapsed .rl-collapse-button {
+  width: 24px;
+  height: 24px;
+  font-size: 12px;
+}
+
+.rl-collapse-button:hover {
+  background: rgba(0, 0, 0, 0.2) !important;
+  transform: scale(1.1);
+}
+
+.rl-collapse-button:active {
+  transform: scale(0.95);
+}
+
+/* Game Card */
+.rl-game-card {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  min-height: 120px;
+}
+
+.rl-game-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+.rl-game-emoji {
+  font-size: 48px;
+  margin-bottom: 12px;
+}
+
+.rl-game-info {
+  margin-bottom: 16px;
+}
+
+.rl-game-name {
+  margin: 0 0 8px 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.rl-game-description {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.9;
+  line-height: 1.4;
+}
+
+
+/* Actions */
+.rl-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.rl-play-button,
+.rl-other-button {
+  padding: 16px 32px;
+  border: none;
+  border-radius: 30px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 180px;
+}
+
+.rl-play-button {
+  background: linear-gradient(45deg, #007bff, #0056b3);
+  color: white;
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+}
+
+.rl-play-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 123, 255, 0.4);
+}
+
+.rl-other-button {
+  background: rgba(0, 0, 0, 0.1);
+  color: #333;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.rl-other-button:hover {
+  background: rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Footer */
+.rl-footer {
+  margin-top: 16px;
+}
+
+.rl-footer small {
+  font-size: 12px;
+  opacity: 0.8;
+  line-height: 1.4;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .rl-recommendation {
+    padding: 20px;
+    margin: 16px 0;
+  }
+  
+  .rl-header {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .rl-header h3 {
+    font-size: 20px;
+  }
+  
+  .rl-actions {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .rl-play-button,
+  .rl-other-button {
+    width: 100%;
+    max-width: 200px;
+  }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+  .rl-recommendation.warning {
+    background: linear-gradient(135deg, #ffd93d 0%, #ff6b9d 100%);
+  }
+  
+  .rl-recommendation.no-recommendation {
+    background: linear-gradient(135deg, #74b9ff 0%, #0984e3 100%);
+  }
+}

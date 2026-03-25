@@ -1,0 +1,229 @@
+.gallery-container {
+    display: flex; 
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+}
+
+.back-button {
+    background-color: #ffba57; 
+    border: none;
+    padding: 10px 20px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 10px;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.toggle-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.toggle-button {
+    padding: 10px 20px;
+    margin: 5px;
+    font-size: 18px;
+    font-weight: bold; 
+    font-family: Fustat Bold; 
+    border: none;
+    background-color: rgb(237, 237, 237);
+    cursor: pointer;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.toggle-button.active {
+    background-color: var(--tertiary-button-color);
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.gallery-content {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 90%;
+    height: 90%; 
+    text-align: center;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+    
+    overflow-y: auto; 
+    max-height: 550px; 
+}
+
+.empty-message {
+    font-size: 20px;
+    color: gray;
+    margin-top: 20px;
+    font-family: Fustat Bold;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 15px;
+    padding: 10px;
+}
+
+.photo-item {
+    text-align: center;
+}
+
+.photo-image {
+    width: 100%;
+    max-width: 350px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.message-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.message-item {
+    font-family: Fustat Regular;
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 10px;
+    width: 90%; 
+    margin: 10px 0;
+    text-align: center;
+    border: 2px solid black;
+    color: black; 
+    word-wrap: break-word; 
+    max-width: 95%; 
+}
+
+.message-text {
+    font-family: Fustat Semibold;
+    font-size: 20px;
+}
+
+.uploaded-by {
+    font-size: 16px;
+    color: black;
+    margin: 5px 0px;
+    font-weight: bold;
+}
+
+.message-date {
+    font-size: 16px;
+    color: black;
+    margin: 5px 0px;
+    font-weight: bold;
+}
+
+.message-container {
+    max-height: 400px; 
+    width: 80%; 
+    overflow-y: auto; 
+    border: 2px solid black; 
+    padding: 10px;
+    background-color: #f9f9f9; 
+    border-radius: 10px;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.message-bubble {
+    background-color: white;
+    color: black;
+    padding: 10px 15px;
+    border-radius: 15px;
+    border: 2px solid black;
+    max-width: 70%;
+    word-wrap: break-word;
+    margin-bottom: 10px; 
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999; 
+  }
+  
+  .modal-content {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    max-width: 90%;
+    max-height: 90%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+  
+  .enlarged-photo {
+    max-width: 80vw;
+    max-height: 70vh;
+    object-fit: contain;
+    margin-bottom: 10px;
+  }
+  
+  .close-button {
+    background-color: #ffba57;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    padding: 8px 16px;
+    font-size: 2rem;
+    font-weight: bold;
+    transition: background-color 0.3s;
+  }
+  
+  .close-button:hover {
+    background-color: #d99b47;
+  }
+
+  .analysis-button {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background-color: #ffba57;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    width: 3rem;
+    height: 3rem;
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .analysis-button:hover {
+    background-color: #d99b47;
+  }
+  
+  .analysis-panel {
+    position: absolute;
+    bottom: 70px;     
+    right: 20px;
+    background-color: #fff;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    font-size: 1.5rem; 
+    text-align: left;
+    max-width: 300px;
+    max-height: 50vh;
+    overflow-y: auto;
+  }
+  

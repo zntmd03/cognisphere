@@ -1,0 +1,284 @@
+.memory-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+  
+  .instructions-screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center;     
+    text-align: center;
+    height: calc(100vh - 100px); 
+    margin: 0;
+    padding: 20px;
+  }
+  
+  .instructions-screen h2 {
+    font-size: 46px;
+    color: var(--title-text-color);
+    margin-bottom: 20px;
+  }
+  
+  .instructions-screen p,
+  .instructions-screen li {
+    font-size: 24px;
+    line-height: 1.6;
+    color: var(--text-color);
+  }
+  
+  .instructions-screen ul {
+    list-style-type: none;  
+    margin: 0;
+    padding: 0;
+  }  
+
+  .start-button {
+    background-color: #ffba57;
+    font-size: 25px;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    color: black;
+    transition: background-color 0.3s;
+    margin-top: 30px;
+    width: 200px;
+    height: 65px; 
+    font-family: Fustat Bold;    
+  }
+  
+  .start-button:hover {
+    background-color: #ff8f00;
+  }
+  
+  .advanced-color-match {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    font-family: sans-serif;
+    color: var(--text-color);
+  }
+  
+  .advanced-color-match h2,
+  .advanced-color-match h3 {
+    margin: 10px 0;
+  }
+  
+  .stimuli {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 100px;         
+    margin: 60px 0 40px;
+  }
+  
+  .left-stimulus {
+    border: 2px solid #ccc;
+    padding: 30px 20px;
+    border-radius: 10px;
+    width: 200px;
+    text-align: center;
+    font-size: 42px;
+    font-weight: bold;
+    background-color: #fff;
+    color: black; 
+  }
+  
+  .right-stimulus {
+    border: 2px solid #ccc;
+    padding: 30px 20px;
+    border-radius: 10px;
+    width: 200px;
+    text-align: center;
+    font-size: 42px;
+    font-weight: bold;
+    background-color: #fff;
+    color: black;
+  }
+  
+  .response-buttons {
+    display: flex;
+    margin-top: 20px;
+    align-items: flex-start;
+    gap: 60px;
+    margin-left: 20px; 
+  }
+  
+  .match-button,
+  .no-match-button {
+    padding: 16px 36px;
+    font-size: 28px;
+    font-weight: bold;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    color: #fff;
+    transition: background-color .2s, transform .2s; 
+    margin-left: -30px;
+  }
+  
+  .match-button {
+    background-color: #2ecc71; 
+  }
+  
+  .no-match-button {
+    background-color: #e74c3c;
+  }
+  
+  .match-button:hover,
+  .no-match-button:hover {
+    transform: scale(1.07);
+  }
+  
+  .message {
+    margin-top: 20px;
+    font-size: 40px;
+    font-weight: bold;
+    min-height: 24px; 
+    color: var(--message-text-color); 
+  }
+  
+  .game-over-screen {
+    text-align: center;
+  }
+  
+  .restart-button {
+    font-family: Fustat Semibold;
+    margin-top: 20px;
+    padding: 12px 20px;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 24px;
+  }
+  
+  .restart-button:hover {
+    background-color: #2980b9;
+  }
+
+  .advanced-color-match h3 { font-size: 32px; color: var(--message-text-color);}
+
+  .countdown-screen {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-size: 80px;
+    font-weight: bold;
+    color: white;
+    background-color: rgba(0, 0, 0, 0.8); /* Dark overlay effect */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 10;
+    transition: opacity 0.5s ease-in-out;
+}
+
+   .inner-boxy-box {
+  width: 250%; 
+  height: 200%; 
+  padding: 20px; 
+  background: rgba(255, 255, 255, 0.7); 
+  box-shadow: 0px 0px 10px 2px rgba(255, 255, 255, 0.5); 
+  border-radius: 10px; 
+  text-align: center; 
+
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  justify-content: flex-start;
+  align-self: center;
+  position: relative;
+}
+
+/* Difficulty buttons layout - 플로팅 방지 */
+/* 행: 가로 가운데 + 하단 정렬 */
+.difficulty-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;    /* 하단 정렬로 플로팅 방지 */
+  gap: 28px;
+  flex-wrap: nowrap;
+}
+
+/* 아이템: 버튼+라벨을 세로로 정렬 */
+.difficulty-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 180px;        /* 버튼 폭 통일 */
+}
+
+/* 버튼을 담는 고정 높이 슬롯: 스케일로 높이 흔들림 방지 */
+.button-slot {
+  height: 80px;            /* 버튼 실제 높이(스케일 1.0 기준)보다 약간 크게 */
+  display: flex;
+  align-items: flex-end;    /* 슬롯 하단에 버튼 붙이기 */
+}
+
+/* 버튼: 하단 기준 스케일 */
+.difficulty-row .difficulty-button {
+  transform-origin: center bottom !important;  /* 핵심: 하단 기준 스케일 */
+  will-change: transform, opacity;
+  width: 205px !important;            /* MemoryGame.css와 동일한 width */
+  min-width: 180px;                  /* 최소 폭 보장 */
+  height: 95px !important;           /* MemoryGame.css와 동일한 height */
+  font-family: Fustat Semibold !important;  /* MemoryGame.css와 동일한 폰트 */
+  font-size: 20px !important;       /* 버튼 텍스트 크기 */
+  font-weight: bold !important;     /* MemoryGame.css와 동일한 폰트 굵기 */
+  border-radius: 16px;
+  border: none;
+  cursor: pointer;
+  margin: 0 !important;            /* MemoryGame.css와 동일한 margin */
+  padding: 0 !important;            /* 패딩 제거 */
+  line-height: 1 !important;       /* 줄 간격 제거 */
+}
+
+/* 난이도별 버튼 색상 및 폰트 크기 보장 (더 구체적인 선택자로 우선순위 높임) */
+.difficulty-row .difficulty-button.easy,
+.difficulty-row .difficulty-button.medium,
+.difficulty-row .difficulty-button.hard,
+.memory-container .difficulty-row .difficulty-button.easy,
+.memory-container .difficulty-row .difficulty-button.medium,
+.memory-container .difficulty-row .difficulty-button.hard {
+  font-size: 20px !important;       /* 버튼 텍스트 크기 */
+  font-family: Fustat Semibold !important;
+  font-weight: bold !important;
+  line-height: 1 !important;       /* 줄 간격 제거 */
+}
+
+/* 아래 라벨(툴팁) */
+.recommendation-label {
+  font-size: 12px;
+  margin-top: 6px;
+  color: #666;
+  min-height: 20px;      /* 라벨 없는 경우에도 높이 확보 → 정렬 안정 */
+  text-align: center;
+}
+
+/* Accessibility: Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .difficulty-button,
+  .match-button,
+  .no-match-button,
+  .start-button,
+  .restart-button {
+    transition: none !important;
+    transform: none !important;
+  }
+  
+  .countdown-screen {
+    transition: opacity 0.1s ease-in-out;
+  }
+}
+
+  

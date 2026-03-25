@@ -1,0 +1,91 @@
+.back-to-login {
+    font-family: Fustat Semibold;
+    font-size: 20px;
+    color: #16213e;
+    margin-top: 20px;
+    align-self: flex-start;
+    text-decoration: underline;
+}
+
+/* Override welcome-back margin for Create Account page */
+.welcome-back {
+    margin-top: 40px !important;
+    margin-bottom: 20px;
+}
+
+.back-to-login:hover {
+    transform: scale(1.05);
+}
+
+.name-input-container {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    margin: 7px 0;
+}
+
+.name-input {
+    background: white;
+    box-shadow: 0px 0px 6px rgba(0, 0, 0, 0.5);
+
+    width: 47%;
+    height: 55px;
+    font-family: Fustat Semibold;
+    font-size: 16px;
+    border: 1px solid #0F3460;
+    border-radius: 10px;
+    text-align: start;
+    text-indent: 18px;
+    outline: none;
+    transition: border 0.3s ease;
+}
+
+.name-input:focus {
+    border: 2px solid #0f3460;
+}
+
+.name-input::placeholder {
+    color: black;
+}
+
+.password-requirements {
+    margin: 8px 0 16px;
+    font-size: 0.9rem;
+    font-family: Fustat Semibold;
+  }
+  
+  .password-requirements p {
+    margin-bottom: 4px;
+    font-weight: bold;
+  }
+  
+  .password-requirements ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+  }
+  
+  .password-requirements li {
+    display: flex;
+    align-items: center;
+    margin: 2px 0;
+    color: #e74c3c; 
+  }
+  
+  .password-requirements li::before {
+    content: "❌";
+    display: inline-block;
+    width: 1.2em;
+    text-align: center;
+    margin-right: 4px;
+  }
+  
+  .password-requirements .valid {
+    color: #2ecc71; 
+  }
+  
+  .password-requirements .valid::before {
+    content: "✔️";
+  }
+  

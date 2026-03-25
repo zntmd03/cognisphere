@@ -1,0 +1,145 @@
+/* Journal Page Styles */
+.journal-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.journal-container {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  width: 90%;
+  height: 75%;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0px 0px 10px 2px rgba(255, 255, 255, 0.5);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Left panel: entries */
+.journal-entry {
+  flex: 3;
+  display: flex;
+  flex-direction: column;
+  height: 95%;
+  background: #fff;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+}
+
+.journal-title {
+  color: black;
+  font-size: 36px;
+  text-decoration: underline;
+  margin: 10px 0;
+}
+
+.entry-section {
+  flex: 1;
+  background-color: white;
+  border-radius: 20px;
+  padding: 15px 10px;
+  box-shadow: var(--shadow);
+  overflow-y: auto;
+}
+
+.date-navigation {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 1rem;
+}
+
+.nav-button {
+  background-color: var(--primary-button-color);
+  color: var(--title-text-color);
+  border: none;
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.date-text {
+  font-size: 28px;
+}
+
+.entry-text {
+  font-size: 22px;
+  line-height: 1.5;
+  color: #333;
+}
+
+.empty-entry {
+  font-size: 18px;
+  color: gray;
+  text-align: center;
+}
+
+.journal-card {
+  background: #f9f9f9;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.journal-card .entry-header {
+  font-size: 1.5rem;
+  color: #555;
+  margin-bottom: 0.5rem;
+}
+
+.journal-card .entry-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+}
+
+/* Right panel: calendar and media */
+.calendar-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.journal-calendar {
+  width: 250px;
+  max-width: 300px;
+  font-size: 14px;
+  padding: 5px;
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+  background: #fff;
+}
+
+.journal-media {
+  background-color: rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  min-width: 250px;
+  min-height: 200px;
+  padding: 20px;
+  margin: 0;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.journal-media .media-preview {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
