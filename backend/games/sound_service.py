@@ -3,7 +3,6 @@ from flask import send_file, abort, Response
 from pathlib import Path
 import io
 import wave
-import pyaudio
 import numpy as np
 
 class SoundService:
