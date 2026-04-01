@@ -27,9 +27,9 @@ def create_app():
     # CORS configuration - handle all CORS manually
     @app.after_request
     def after_request(response):
-        # Only add CORS headers if not already present
+        allowed_origin = os.environ.get('FRONTEND_URL', 'http://localhost:3000')
         if 'Access-Control-Allow-Origin' not in response.headers:
-            response.headers.add('Access-Control-Allow-Origin', 'http://localhost:3000')
+            response.headers.add('Access-Control-Allow-Origin', allowed_origin)
             response.headers.add('Access-Control-Allow-Headers', 'Content-Type,Authorization,X-Requested-With')
             response.headers.add('Access-Control-Allow-Methods', 'GET,PUT,POST,DELETE,OPTIONS')
             response.headers.add('Access-Control-Allow-Credentials', 'true')
@@ -38,8 +38,9 @@ def create_app():
     # Handle OPTIONS preflight requests
     @app.route('/api/<path:path>', methods=['OPTIONS'])
     def handle_options(path):
+        allowed_origin = os.environ.get('FRONTEND_URL', 'http://localhost:3000')
         response = app.make_default_options_response()
-        response.headers['Access-Control-Allow-Origin'] = 'http://localhost:3000'
+        response.headers['Access-Control-Allow-Origin'] = allowed_origin
         response.headers['Access-Control-Allow-Headers'] = 'Content-Type,Authorization,X-Requested-With'
         response.headers['Access-Control-Allow-Methods'] = 'GET,PUT,POST,DELETE,OPTIONS'
         response.headers['Access-Control-Allow-Credentials'] = 'true'
