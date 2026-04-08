@@ -241,10 +241,6 @@ function ExerciseSelection() {
             <div className="exercise-icon">🔢</div>
             <p className="exercise-name">{t("exerciseSelection.numberLogic")}</p>
           </div>
-          <div className="exercise-card" onClick={() => handleExerciseClick("/speed-listening")}>
-            <div className="exercise-icon">🎧</div>
-            <p className="exercise-name">{t("exerciseSelection.speedListening")}</p>
-          </div>
         </div>
       </div>
     </div>

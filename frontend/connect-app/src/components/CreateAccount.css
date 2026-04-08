@@ -88,4 +88,22 @@
   .password-requirements .valid::before {
     content: "✔️";
   }
+
+.create-account-field-label {
+    width: 100%;
+    margin: 10px 0 6px;
+    font-family: Fustat Semibold;
+    font-size: 14px;
+    color: #16213e;
+    align-self: flex-start;
+}
+
+.account-type-hint {
+    width: 100%;
+    margin: 6px 0 0;
+    font-family: Fustat Semibold;
+    font-size: 12px;
+    opacity: 0.75;
+    align-self: flex-start;
+}
   

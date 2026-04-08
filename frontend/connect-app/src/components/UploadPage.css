@@ -151,11 +151,11 @@
 }
 
 .drag-drop-area {
-    background-color: var(--primary-button-color);
+    background-color: #e6e6e6;
     width: 100%;
     height: 130px;
     border-radius: 15px;
-    border: 2px dashed var(--title-text-color);
+    border: 2px dashed #333;
     transition: all 0.3s ease;
 
     display: flex;
@@ -165,14 +165,14 @@
 }
 
 .drag-drop-area:hover {
-    background-color: var(--secondary-button-color);
+    background-color: #d9d9d9;
     transform: scale(1.02);
 }
 
 .drag-drop-text {
     font-family: Fustat Semibold;
     font-size: 24px;
-    color: var(--title-text-color);
+    color: #111;
     margin: 10px;
 }
 
@@ -251,11 +251,65 @@
 .media-date-input {
     height: 30px;
     margin-left: 10px;
+    padding-left: 10px;
+    padding-right: 34px; /* keep clear of calendar icon */
     font-family: Fustat Semibold;
-    font-size: 18px;
+    font-size: 16px;
     border-radius: 8px;
     border: none;
     box-shadow: 0px 0px 10px 2px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 1;
+    background: transparent;
+}
+
+/* Chrome/Edge: pin the calendar icon to the far right */
+.media-date-input::-webkit-calendar-picker-indicator {
+    position: absolute;
+    right: 10px;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+.media-date-input-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.media-date-placeholder {
+    position: absolute;
+    left: 20px; /* align with input text start */
+    top: 50%;
+    transform: translateY(-50%);
+    color: #666;
+    font-family: Fustat Semibold;
+    font-size: 16px;
+    pointer-events: none;
+    user-select: none;
+    z-index: 2;
+    max-width: calc(100% - 54px); /* avoid overlapping calendar icon */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Hide native locale placeholder (e.g. '년-월-일') when empty to avoid overlap */
+.media-date-input.is-empty {
+    color: transparent;
+}
+
+.media-date-input.is-empty::-webkit-datetime-edit,
+.media-date-input.is-empty::-webkit-datetime-edit-text,
+.media-date-input.is-empty::-webkit-datetime-edit-month-field,
+.media-date-input.is-empty::-webkit-datetime-edit-day-field,
+.media-date-input.is-empty::-webkit-datetime-edit-year-field {
+    color: transparent;
+}
+
+.media-date-input-wrapper:focus-within .media-date-placeholder {
+    display: none;
 }
 
 .file-preview-right {
@@ -289,15 +343,20 @@
 .upload-button {
     width: 200px;
     height: 50px;
-    color: var(--title-text-color);
+    color: #111;
     font-family: Fustat Semibold;
     font-size: 24px;
-    background-color: var(--primary-button-color);
+    background-color: #e6e6e6;
     border: none;
     border-radius: 10px;
     box-shadow: 0px 0px 10px 2px rgba(0, 0, 0, 0.3);
 }
 
 .upload-button:hover {
-    background-color: var(--primary-button-hover);
+    background-color: #d9d9d9;
+}
+
+.upload-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }

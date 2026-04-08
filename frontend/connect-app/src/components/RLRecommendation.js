@@ -18,6 +18,7 @@ const RLRecommendation = ({
   onGameSelect 
 }) => {
   const [isCollapsed, setIsCollapsed] = useState(true);
+  const hiddenGameTypes = new Set(['speed_listening', 'speed-listening']);
   
   // 디버깅: 추천 데이터 확인
   console.log('RLRecommendation props:', {
@@ -273,21 +274,33 @@ const RLRecommendation = ({
       
       {!isCollapsed && (
         <>
-          <div className="rl-game-card" style={{ borderColor: game.color }}>
-            <div className="rl-game-emoji" style={{ fontSize: '2em', marginBottom: '10px' }}>{game.emoji}</div>
-            <div className="rl-game-info">
-              <h4 className="rl-game-name" style={{ fontSize: '1.2em', marginBottom: '5px' }}>{game.name}</h4>
-              <p className="rl-game-description" style={{ fontSize: '0.9em', color: '#666' }}>{game.description}</p>
+          {hiddenGameTypes.has(recommendation.recommendedGame) ? (
+            <div className="rl-game-card" style={{ borderColor: '#9E9E9E' }}>
+              <div className="rl-game-emoji" style={{ fontSize: '2em', marginBottom: '10px' }}>🎮</div>
+              <div className="rl-game-info">
+                <h4 className="rl-game-name" style={{ fontSize: '1.2em', marginBottom: '5px' }}>Recommended Game</h4>
+                <p className="rl-game-description" style={{ fontSize: '0.9em', color: '#666' }}>
+                  This game is currently hidden. Please select another game.
+                </p>
+              </div>
             </div>
-          </div>
+          ) : (
+            <div className="rl-game-card" style={{ borderColor: game.color }}>
+              <div className="rl-game-emoji" style={{ fontSize: '2em', marginBottom: '10px' }}>{game.emoji}</div>
+              <div className="rl-game-info">
+                <h4 className="rl-game-name" style={{ fontSize: '1.2em', marginBottom: '5px' }}>{game.name}</h4>
+                <p className="rl-game-description" style={{ fontSize: '0.9em', color: '#666' }}>{game.description}</p>
+              </div>
+            </div>
+          )}
 
           <div className="rl-actions">
             <button 
               className="rl-play-button"
-              style={{ backgroundColor: game.color }}
-              onClick={() => onGameSelect && onGameSelect(recommendation.recommendedGame)}
+              style={{ backgroundColor: hiddenGameTypes.has(recommendation.recommendedGame) ? '#9E9E9E' : game.color }}
+              onClick={() => onGameSelect && onGameSelect(hiddenGameTypes.has(recommendation.recommendedGame) ? 'other' : recommendation.recommendedGame)}
             >
-              Play Recommended Game
+              {hiddenGameTypes.has(recommendation.recommendedGame) ? 'Select Other Game' : 'Play Recommended Game'}
             </button>
             <button 
               className="rl-other-button"

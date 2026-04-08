@@ -69,8 +69,10 @@ function CreateAccount() {
       setError("All fields are required!");
       return;
     }
-    if (accountTypes.length === 0) {
-      setError("계정 유형을 하나 이상 선택하세요.");
+    const hasPrimary = accountTypes.includes("primary");
+    const hasSupport = accountTypes.includes("support");
+    if (!hasPrimary || !hasSupport) {
+      setError("Primary User와 Support User를 모두 선택해야 합니다.");
       return;
     }
     setError("");
@@ -203,14 +205,32 @@ function CreateAccount() {
               </li>
             </ul>
           </div>
+          <label className="create-account-field-label" htmlFor="create-account-dob">
+            Date of Birth
+          </label>
           <input
-            type="date"
+            type="text"
+            id="create-account-dob"
             className="login-input"
+            placeholder="YYYY-MM-DD"
+            inputMode="numeric"
+            pattern="\d{4}-\d{2}-\d{2}"
             value={birthday}
-            onChange={(e) => setBirthday(e.target.value)}
+            onChange={(e) => {
+              const next = e.target.value
+                .replace(/[^\d-]/g, "")
+                .replace(/-+/g, "-")
+                .slice(0, 10);
+              setBirthday(next);
+            }}
             onKeyDown={handleKeyDown}
           />
           {/* accountType select 제거, 체크박스 UI 추가 */}
+          <div className="account-type-hint">
+            You must check both Primary User
+            <br />
+            and Support User to complete registration.
+          </div>
           <div className="account-type-checkboxes">
             <label>
               <input

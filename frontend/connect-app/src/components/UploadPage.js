@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useMemo, useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import "./UploadPage.css";
 import { uploadMessages, uploadMedia, getLinkedAccounts } from "../api/database";
@@ -18,10 +18,12 @@ function UploadPage() {
     const [currMsg, setcurrMsg] = useState(""); // Current typed message in text area
     const [messages, setMessages] = useState([]); // Array of messages
     const [selectedFiles, setSelectedFiles] = useState([]); // Array of files (images/videos)
-    const charLimit = 150; // ~3 sentences; min length of media description
+    const charLimit = 20; // min length of media description
     const [showAlert, setShowAlert] = useState(false);
     const [alertTitle, setAlertTitle] = useState("");
     const [alertMsg, setAlertMsg] = useState("");
+    const [isUploading, setIsUploading] = useState(false);
+    const uploadInFlightRef = useRef(false);
 
 
     // Get list of linked users
@@ -78,8 +80,16 @@ function UploadPage() {
         addFilesFromDrop(files);
     };
 
+    const fileKey = (file) =>
+        `${file.name}::${file.size}::${file.lastModified}::${file.type}`;
+
+    const existingFileKeys = useMemo(() => {
+        return new Set(selectedFiles.map((f) => fileKey(f.file)));
+    }, [selectedFiles]);
+
     const addFilesFromDrop = (files) => {
-        const filesWithPreview = files.map((file) => ({
+        const deduped = files.filter((file) => !existingFileKeys.has(fileKey(file)));
+        const filesWithPreview = deduped.map((file) => ({
             file,
             preview: URL.createObjectURL(file),
             description: "",
@@ -92,7 +102,8 @@ function UploadPage() {
         const files = Array.from(event.target.files); // Convert FileList to array
         console.log('Files selected:', files); // Debug log
         
-        const filesWithPreview = files.map((file) => ({
+        const deduped = files.filter((file) => !existingFileKeys.has(fileKey(file)));
+        const filesWithPreview = deduped.map((file) => ({
             file,
             preview: URL.createObjectURL(file), // Generate preview URL
             description: "",
@@ -101,6 +112,7 @@ function UploadPage() {
 
         setSelectedFiles((prevFiles) => [...prevFiles, ...filesWithPreview]);
         console.log('Total files after selection:', selectedFiles.length + files.length); // Debug log
+        event.target.value = "";
     };
 
     // Handle file description change
@@ -112,12 +124,14 @@ function UploadPage() {
 
     const handleFileDateChange = (index, value) => {
         const updatedFiles = [...selectedFiles];
-        updatedFiles[index].date = value;
+        updatedFiles[index].date = value || "";
         setSelectedFiles(updatedFiles);
     };
 
     // Handle upload
     const handleUpload = async () => {
+        if (uploadInFlightRef.current || isUploading) return;
+
         // Alert if no primary user is selected.
         if (!selectedPrimary) {
             setAlertTitle("Could Not Upload Media");
@@ -165,17 +179,23 @@ function UploadPage() {
         }
 
         try {
+            uploadInFlightRef.current = true;
+            setIsUploading(true);
+
             if (activeTab === "Messages") {
-                await uploadMessages(messages, selectedPrimary);
+                const messagesToUpload = [...messages];
+                setMessages([]);
+                await uploadMessages(messagesToUpload, selectedPrimary);
                 // alert(response.data.message);
                 setAlertTitle("Upload Successful!");
                 setAlertMsg(`Your messages have been uploaded to ${selectedPrimary}'s gallery.`);
                 setShowAlert(true);
-                setMessages([]);
             } else {
+                const filesToUpload = [...selectedFiles];
+                setSelectedFiles([]);
                 const formData = new FormData();
                 formData.append("main_user_name", selectedPrimary);
-                selectedFiles.forEach(({ file, description, date }) => {
+                filesToUpload.forEach(({ file, description, date }) => {
                     formData.append(`files`, file);
                     formData.append(`descriptions`, description);
                     formData.append(`dates`, date);
@@ -185,7 +205,6 @@ function UploadPage() {
                 setAlertTitle("Upload Successful!");
                 setAlertMsg(`Your files have been uploaded to ${selectedPrimary}'s gallery.`);
                 setShowAlert(true);
-                setSelectedFiles([])
             }
         } catch (error) {
             console.error(error);
@@ -193,6 +212,9 @@ function UploadPage() {
             setAlertTitle("Upload Failed.");
             setAlertMsg("Error occured while uploading.");
             setShowAlert(true);
+        } finally {
+            uploadInFlightRef.current = false;
+            setIsUploading(false);
         }
     };
 
@@ -326,12 +348,17 @@ function UploadPage() {
                                                 </div>
                                                 <div className="media-date-area">
                                                     <p className="media-date-text">Approximate date of media:</p>
-                                                    <input
-                                                        type="date"
-                                                        className="media-date-input"
-                                                        value={fileObj.date || ""}
-                                                        onChange={(e) => handleFileDateChange(originalIndex, e.target.value)}
-                                                    />
+                                                    <div className="media-date-input-wrapper">
+                                                        {!fileObj.date && (
+                                                            <span className="media-date-placeholder">YYYY-MM-DD</span>
+                                                        )}
+                                                        <input
+                                                            type="date"
+                                                            className={`media-date-input ${!fileObj.date ? "is-empty" : ""}`}
+                                                            value={fileObj.date || ""}
+                                                            onChange={(e) => handleFileDateChange(originalIndex, e.target.value)}
+                                                        />
+                                                    </div>
                                                     <button
                                                         className="trash-btn"
                                                         onClick={() => deleteDraft(reverseIndex)}
@@ -351,8 +378,9 @@ function UploadPage() {
                     <button
                         className="upload-button"
                         onClick={handleUpload}
+                        disabled={isUploading}
                     >
-                        Upload All
+                        {isUploading ? "Uploading..." : "Upload All"}
                     </button>
                 </div>
             </div>
