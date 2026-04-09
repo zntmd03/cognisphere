@@ -62,7 +62,7 @@ def upload_file(main_user_id: str, support_user_id: str, support_user_name: str,
             "destination_path": destination_path,
             "file_type": file_type,
             "uploaded_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-            "approx_date_taken": datetime.strptime(date, "%Y-%m-%d").strftime("%Y-%m-%d")
+            "approx_date_taken": datetime.strptime(date, "%Y-%m-%d").strftime("%Y-%m-%d") if date else ""
         }
 
         if file_type == "image":
