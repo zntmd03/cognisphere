@@ -75,7 +75,13 @@ function CreateAccount() {
       setError("You must select both Primary User and Support User.");
       return;
     }
+    if (birthday.length !== 8 || !/^\d{8}$/.test(birthday)) {
+      setError("Date of birth must be exactly 8 digits (YYYYMMDD).");
+      return;
+    }
     setError("");
+
+    const formattedBirthday = `${birthday.slice(0, 4)}-${birthday.slice(4, 6)}-${birthday.slice(6, 8)}`;
 
     let account_type;
     if (accountTypes.length === 2) {
@@ -85,7 +91,7 @@ function CreateAccount() {
     }
 
     try {
-      const response = await createAccount(fname, lname, email, password, birthday, account_type);
+      const response = await createAccount(fname, lname, email, password, formattedBirthday, account_type);
 
       if (response.data && response.data.idToken) {
         const idToken = response.data.idToken;
@@ -212,15 +218,14 @@ function CreateAccount() {
             type="text"
             id="create-account-dob"
             className="login-input"
-            placeholder="YYYY-MM-DD"
+            placeholder="YYYYMMDD"
             inputMode="numeric"
-            pattern="\d{4}-\d{2}-\d{2}"
+            autoComplete="bday"
+            maxLength={8}
+            pattern="\d{8}"
             value={birthday}
             onChange={(e) => {
-              const next = e.target.value
-                .replace(/[^\d-]/g, "")
-                .replace(/-+/g, "-")
-                .slice(0, 10);
+              const next = e.target.value.replace(/\D/g, "").slice(0, 8);
               setBirthday(next);
             }}
             onKeyDown={handleKeyDown}
