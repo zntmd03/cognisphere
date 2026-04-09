@@ -29,15 +29,15 @@ def store_upload_metadata(metadata: dict) -> None:
         @firestore.transactional
         def transaction_function(transaction):
             snapshot = user_ref.get(transaction=transaction)
-            media_counter = snapshot.get("media_counter") or 0
+            media_counter = (snapshot.get("media_counter") if snapshot.exists else None) or 0
 
             metadata['media_index'] = media_counter
 
             transaction.set(user_ref, {"media_counter": media_counter + 1}, merge=True)
+            return media_counter
 
-            upload_ref.add(metadata)
-
-        transaction_function(transaction)       
+        transaction_function(transaction)
+        upload_ref.add(metadata)
 
     except Exception as e:
         raise RuntimeError(f"Error storing upload metadata: {e}")
