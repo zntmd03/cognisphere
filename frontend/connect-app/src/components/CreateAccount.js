@@ -72,7 +72,7 @@ function CreateAccount() {
     const hasPrimary = accountTypes.includes("primary");
     const hasSupport = accountTypes.includes("support");
     if (!hasPrimary || !hasSupport) {
-      setError("Primary User와 Support User를 모두 선택해야 합니다.");
+      setError("You must select both Primary User and Support User.");
       return;
     }
     setError("");
