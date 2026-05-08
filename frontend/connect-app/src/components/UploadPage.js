@@ -196,9 +196,17 @@ function UploadPage() {
                 const formData = new FormData();
                 formData.append("main_user_name", selectedPrimary);
                 filesToUpload.forEach(({ file, description, date }) => {
+                    // MM/DD/YYYY → YYYY-MM-DD 변환
+                    let convertedDate = "";
+                    if (date && date.match(/^\d{2}\/\d{2}\/\d{4}$/)) {
+                        const [month, day, year] = date.split("/");
+                        convertedDate = `${year}-${month}-${day}`;
+                    } else {
+                        convertedDate = date || "";
+                    }
                     formData.append(`files`, file);
                     formData.append(`descriptions`, description);
-                    formData.append(`dates`, date);
+                    formData.append(`dates`, convertedDate);
                 });
                 await uploadMedia(formData);
                 // alert(response.data.message);
@@ -350,13 +358,22 @@ function UploadPage() {
                                                     <p className="media-date-text">Approximate date of media:</p>
                                                     <div className="media-date-input-wrapper">
                                                         {!fileObj.date && (
-                                                            <span className="media-date-placeholder">YYYY-MM-DD</span>
+                                                            <span className="media-date-placeholder">MM/DD/YYYY</span>
                                                         )}
                                                         <input
-                                                            type="date"
-                                                            className={`media-date-input ${!fileObj.date ? "is-empty" : ""}`}
+                                                            type="text"
+                                                            className="media-date-input"
+                                                            placeholder="MM/DD/YYYY"
+                                                            inputMode="numeric"
+                                                            maxLength={10}
                                                             value={fileObj.date || ""}
-                                                            onChange={(e) => handleFileDateChange(originalIndex, e.target.value)}
+                                                            onChange={(e) => {
+                                                                let val = e.target.value.replace(/[^\d/]/g, "");
+                                                                if (val.length === 2 && !val.includes("/")) val += "/";
+                                                                if (val.length === 5 && val.split("/").length === 2) val += "/";
+                                                                val = val.slice(0, 10);
+                                                                handleFileDateChange(originalIndex, val);
+                                                            }}
                                                         />
                                                     </div>
                                                     <button

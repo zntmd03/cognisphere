@@ -11,7 +11,7 @@ import { useAuth } from "../../context/AuthContext";
 import { getRLUserId } from "../../utils/rlUserIdResolver"; 
 
 const ROUND_SECONDS = 60;
-const OPS = ["+", "-", "?"];
+const OPS = ["+", "-", "×"];
 
 function generateProblem(difficulty = "hard") {
   let ops = [...OPS];
@@ -24,7 +24,7 @@ function generateProblem(difficulty = "hard") {
     maxNum = 5;
   } else if (difficulty === "medium") {
     // Medium: ???, ??, ??, 1-7 ??
-    ops = ["+", "-", "?"];
+    ops = ["+", "-", "×"];
     maxNum = 7;
   } else if (difficulty === "hard") {
     // Hard: ?? ???, 1-9 ?? (??)
@@ -36,7 +36,7 @@ function generateProblem(difficulty = "hard") {
   let a = 1 + Math.floor(Math.random() * maxNum);
   let b = 1 + Math.floor(Math.random() * maxNum);
   if (op === "-" && a < b) [a, b] = [b, a];
-  const answer = op === "?" ? a * b : op === "+" ? a + b : a - b;
+  const answer = op === "×" ? a * b : op === "+" ? a + b : a - b;
   return { a, b, op, answer };
 }
 
