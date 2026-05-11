@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import './WordSearch.css';
@@ -206,6 +206,14 @@ const WordSearch = () => {
   const [startCell, setStartCell] = useState(null);
   const [endCell, setEndCell] = useState(null);
   const [selectedCells, setSelectedCells] = useState([]);
+  // Refs mirror the selection state so finalizeSelection always sees the latest
+  // values even when mousedown -> mouseup happens within the same React render.
+  const startCellRef = useRef(null);
+  const endCellRef = useRef(null);
+  const selectingRef = useRef(false);
+  // Locks drag direction after the user has moved >= 2 cells from the start,
+  // so a slight off-axis jitter doesn't expand the selection diagonally.
+  const directionRef = useRef(null); // 'horizontal' | 'vertical' | 'diagonal' | null
 
   // Reveal flow
   const [showReveal, setShowReveal] = useState(false);
@@ -323,17 +331,21 @@ const WordSearch = () => {
 
 
   const finalizeSelection = () => {
-    if (!startCell || !endCell) {
+    if (!startCellRef.current || !endCellRef.current) {
       setSelecting(false);
+      selectingRef.current = false;
       setSelectedCells([]);
       return;
     }
 
+    const lineCells = getLineOfCells(startCellRef.current, endCellRef.current);
 
-    const lineCells = getLineOfCells(startCell, endCell);
     if (lineCells.length === 0) {
       setSelecting(false);
+      selectingRef.current = false;
       setSelectedCells([]);
+      startCellRef.current = null;
+      endCellRef.current = null;
       setStartCell(null);
       setEndCell(null);
       return;
@@ -356,9 +368,13 @@ const WordSearch = () => {
     }
 
     setSelecting(false);
+    selectingRef.current = false;
     setSelectedCells([]);
     setStartCell(null);
+    startCellRef.current = null;
     setEndCell(null);
+    endCellRef.current = null;
+    directionRef.current = null;
   };
 
   const isCellFound = (r, c) => {
@@ -503,13 +519,42 @@ const WordSearch = () => {
                       key={colIndex}
                       className={cellClass}
                       onMouseDown={() => {
+                        const cell = { row: rowIndex, col: colIndex };
                         setSelecting(true);
-                        setStartCell({ row: rowIndex, col: colIndex });
-                        setEndCell({ row: rowIndex, col: colIndex });
+                        selectingRef.current = true;
+                        directionRef.current = null;
+                        setStartCell(cell);
+                        startCellRef.current = cell;
+                        setEndCell(cell);
+                        endCellRef.current = cell;
                       }}
                       onMouseEnter={() => {
-                        if (selecting) {
-                          setEndCell({ row: rowIndex, col: colIndex });
+                        if (selectingRef.current && startCellRef.current) {
+                          const rowDiff = rowIndex - startCellRef.current.row;
+                          const colDiff = colIndex - startCellRef.current.col;
+
+                          // Lock direction once the user has clearly committed (>=2 cells)
+                          if (
+                            !directionRef.current &&
+                            (Math.abs(rowDiff) >= 2 || Math.abs(colDiff) >= 2)
+                          ) {
+                            if (Math.abs(rowDiff) === 0) directionRef.current = 'horizontal';
+                            else if (Math.abs(colDiff) === 0) directionRef.current = 'vertical';
+                            else if (Math.abs(rowDiff) === Math.abs(colDiff)) directionRef.current = 'diagonal';
+                          }
+
+                          // Once locked, snap the endpoint onto that axis
+                          let adjustedRow = rowIndex;
+                          let adjustedCol = colIndex;
+                          if (directionRef.current === 'horizontal') {
+                            adjustedRow = startCellRef.current.row;
+                          } else if (directionRef.current === 'vertical') {
+                            adjustedCol = startCellRef.current.col;
+                          }
+
+                          const cell = { row: adjustedRow, col: adjustedCol };
+                          setEndCell(cell);
+                          endCellRef.current = cell;
                         }
                       }}
                     >
