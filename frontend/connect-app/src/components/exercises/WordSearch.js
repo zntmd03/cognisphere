@@ -214,6 +214,7 @@ const WordSearch = () => {
   // Locks drag direction after the user has moved >= 2 cells from the start,
   // so a slight off-axis jitter doesn't expand the selection diagonally.
   const directionRef = useRef(null); // 'horizontal' | 'vertical' | 'diagonal' | null
+  const diagSignRef = useRef({ rowSign: 1, colSign: 1 });
 
   // Reveal flow
   const [showReveal, setShowReveal] = useState(false);
@@ -533,23 +534,35 @@ const WordSearch = () => {
                           const rowDiff = rowIndex - startCellRef.current.row;
                           const colDiff = colIndex - startCellRef.current.col;
 
-                          // Lock direction once the user has clearly committed (>=2 cells)
-                          if (
-                            !directionRef.current &&
-                            (Math.abs(rowDiff) >= 2 || Math.abs(colDiff) >= 2)
-                          ) {
-                            if (Math.abs(rowDiff) === 0) directionRef.current = 'horizontal';
-                            else if (Math.abs(colDiff) === 0) directionRef.current = 'vertical';
-                            else if (Math.abs(rowDiff) === Math.abs(colDiff)) directionRef.current = 'diagonal';
+                          if (!directionRef.current && (Math.abs(rowDiff) >= 2 || Math.abs(colDiff) >= 2)) {
+                            if (Math.abs(rowDiff) === 0) {
+                              directionRef.current = 'horizontal';
+                            } else if (Math.abs(colDiff) === 0) {
+                              directionRef.current = 'vertical';
+                            } else if (Math.abs(rowDiff) === Math.abs(colDiff)) {
+                              directionRef.current = 'diagonal';
+                              diagSignRef.current = {
+                                rowSign: Math.sign(rowDiff),
+                                colSign: Math.sign(colDiff)
+                              };
+                            }
                           }
 
-                          // Once locked, snap the endpoint onto that axis
                           let adjustedRow = rowIndex;
                           let adjustedCol = colIndex;
+
                           if (directionRef.current === 'horizontal') {
                             adjustedRow = startCellRef.current.row;
                           } else if (directionRef.current === 'vertical') {
                             adjustedCol = startCellRef.current.col;
+                          } else if (directionRef.current === 'diagonal') {
+                            const { rowSign, colSign } = diagSignRef.current;
+                            const steps = Math.max(
+                              Math.abs(rowIndex - startCellRef.current.row),
+                              Math.abs(colIndex - startCellRef.current.col)
+                            );
+                            adjustedRow = startCellRef.current.row + rowSign * steps;
+                            adjustedCol = startCellRef.current.col + colSign * steps;
                           }
 
                           const cell = { row: adjustedRow, col: adjustedCol };
