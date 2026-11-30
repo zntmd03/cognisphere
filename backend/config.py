@@ -39,7 +39,7 @@ else:
     os.environ["FIREBASE_PROJECT_ID"] = get_secret("FIREBASE_PROJECT_ID", "")
     os.environ["FRONTEND_URL"] = get_secret("FRONTEND_URL", "http://localhost:3000")
     os.environ["FLASK_ENV"] = get_secret("FLASK_ENV", "development")
-    os.environ["GEMINI_API_KEY"] = get_secret("GEMINI_API_KEY", "AIzaSyDxT3Rd8JhjulSeEV0otWtQE3rEMmTo2yc")
+    os.environ["GEMINI_API_KEY"] = get_secret("GEMINI_API_KEY", "")
 # Flask Config
 class Config:
     SECRET_KEY = os.getenv("SECRET_KEY", "default_secret")
@@ -51,7 +51,7 @@ class Config:
     FIREBASE_PROJECT_ID = os.getenv("FIREBASE_PROJECT_ID", "")
     FRONTEND_URL = os.getenv("FRONTEND_URL", "http://localhost:3000")
     FLASK_ENV = os.getenv("FLASK_ENV", "development")
-    GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "AIzaSyDxT3Rd8JhjulSeEV0otWtQE3rEMmTo2yc")
+    GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
     # Default session cookie settings (can be overridden)
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SECURE = False # Default to False, override in Prod
